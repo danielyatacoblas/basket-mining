@@ -1,0 +1,37 @@
+# Datos descargados: se reconstruyen con scripts/descargar_datos.py
+datos/crudo/
+datos/procesado/
+
+# Artefactos pesados de modelo
+modelo/*.pt
+modelo/*.pth
+modelo/*.onnx
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Node y frameworks web
+node_modules/
+dist/
+.angular/
+vendor/
+
+# --- Credenciales y variables de entorno ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets.json
+
+# --- Editores, IDE y sistema ---
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
