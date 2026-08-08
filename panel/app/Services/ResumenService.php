@@ -10,21 +10,32 @@ namespace App\Services;
  */
 class ResumenService
 {
+    /** Forma vacia del resumen: la vista sabe dibujarla sin datos. */
+    private const VACIO = [
+        'metricas' => [],
+        'titular' => '',
+        'analisis' => null,
+        'filas' => [],
+        'generado' => '',
+        'disponible' => false,
+    ];
+
     public function obtener(): array
     {
         $ruta = storage_path('datos/resumen.json');
 
         if (! is_readable($ruta)) {
             // Sin datos la vista muestra su estado vacio, nunca un error.
-            return ['metricas' => [], 'filas' => [], 'disponible' => false];
+            return self::VACIO;
         }
 
-        $datos = json_decode(file_get_contents($ruta), true) ?: [];
+        $datos = json_decode(file_get_contents($ruta), true);
 
-        return [
-            'metricas' => $datos['metricas'] ?? [],
-            'filas' => $datos['filas'] ?? [],
-            'disponible' => true,
-        ];
+        if (! is_array($datos)) {
+            // Un JSON corrupto no debe tumbar el panel.
+            return self::VACIO;
+        }
+
+        return array_merge(self::VACIO, $datos, ['disponible' => true]);
     }
 }
