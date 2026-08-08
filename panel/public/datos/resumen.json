@@ -1,0 +1,464 @@
+{
+  "metricas": {
+    "registros": "191.229",
+    "periodo": "2020 - 2023",
+    "cobertura": "11.179 canastas",
+    "metrica": "99% de reglas sobreviven"
+  },
+  "titular": "De las 1305 reglas de compra conjunta halladas con 2020-2022, el 99% sigue siendo cierta en 2023. Los centros de costo se agrupan en 2 perfiles de compra con estructura estable.",
+  "analisis": {
+    "nivel_producto": "NOMBRE_FAM",
+    "criterios": [
+      {
+        "nombre": "Reglas que sobreviven a 2023",
+        "detalle": "al menos 70% de las reglas debe mantener lift >= 2.0 en el anio reservado",
+        "logrado": "98.9%",
+        "supera": true
+      },
+      {
+        "nombre": "Segmentacion con estructura real",
+        "detalle": "silueta >= 0.25 y estabilidad > 0.7 sobre remuestreo",
+        "logrado": "0.443 y 0.748",
+        "supera": true
+      }
+    ],
+    "canastas": {
+      "ordenes_totales": 34655,
+      "ordenes_con_canasta": 11179,
+      "familias_con_volumen": 272,
+      "soporte_minimo": 0.005,
+      "lift_minimo": 3.0
+    },
+    "reglas": {
+      "encontradas": 1305,
+      "sobreviven": 1291,
+      "supervivencia": 0.9893,
+      "anio_reservado": 2023,
+      "sobrevivientes": [
+        {
+          "si_compra": "CARNES DE BOVINOS, EMBUTIDOS",
+          "tambien_pide": "CARNES DE PORCINOS",
+          "lift_2020_2022": 158.03,
+          "lift_2023": 224.0,
+          "soporte_2023": 0.0041,
+          "sobrevive": true
+        },
+        {
+          "si_compra": "CARNES DE BOVINOS, CARNES DE PORCINOS",
+          "tambien_pide": "EMBUTIDOS",
+          "lift_2020_2022": 158.03,
+          "lift_2023": 224.0,
+          "soporte_2023": 0.0041,
+          "sobrevive": true
+        },
+        {
+          "si_compra": "EMBUTIDOS",
+          "tambien_pide": "CARNES DE PORCINOS",
+          "lift_2020_2022": 158.03,
+          "lift_2023": 224.0,
+          "soporte_2023": 0.0041,
+          "sobrevive": true
+        },
+        {
+          "si_compra": "CARNES DE PORCINOS",
+          "tambien_pide": "EMBUTIDOS",
+          "lift_2020_2022": 158.03,
+          "lift_2023": 224.0,
+          "soporte_2023": 0.0041,
+          "sobrevive": true
+        },
+        {
+          "si_compra": "CARNES DE AVES, EMBUTIDOS",
+          "tambien_pide": "CARNES DE PORCINOS",
+          "lift_2020_2022": 158.03,
+          "lift_2023": 224.0,
+          "soporte_2023": 0.0038,
+          "sobrevive": true
+        },
+        {
+          "si_compra": "CARNES DE AVES, CARNES DE PORCINOS",
+          "tambien_pide": "EMBUTIDOS",
+          "lift_2020_2022": 158.03,
+          "lift_2023": 222.44,
+          "soporte_2023": 0.0038,
+          "sobrevive": true
+        },
+        {
+          "si_compra": "TUERCAS DE ACERO",
+          "tambien_pide": "PERNOS DE ACERO",
+          "lift_2020_2022": 105.92,
+          "lift_2023": 218.4,
+          "soporte_2023": 0.001,
+          "sobrevive": true
+        },
+        {
+          "si_compra": "PERNOS DE ACERO",
+          "tambien_pide": "TUERCAS DE ACERO",
+          "lift_2020_2022": 105.92,
+          "lift_2023": 218.4,
+          "soporte_2023": 0.001,
+          "sobrevive": true
+        },
+        {
+          "si_compra": "ACEITES LUBRICANTES, SOLUCIONES PARA LIMPIAR AUTOMÓVILES",
+          "tambien_pide": "ADITIVOS EN GENERAL",
+          "lift_2020_2022": 52.44,
+          "lift_2023": 212.33,
+          "soporte_2023": 0.0024,
+          "sobrevive": true
+        },
+        {
+          "si_compra": "ACEITES LUBRICANTES, AMBIENTADORES",
+          "tambien_pide": "ADITIVOS EN GENERAL",
+          "lift_2020_2022": 51.97,
+          "lift_2023": 212.33,
+          "soporte_2023": 0.0024,
+          "sobrevive": true
+        },
+        {
+          "si_compra": "AMBIENTADORES, FILTROS DE AIRE",
+          "tambien_pide": "ADITIVOS EN GENERAL",
+          "lift_2020_2022": 48.41,
+          "lift_2023": 208.0,
+          "soporte_2023": 0.0021,
+          "sobrevive": true
+        },
+        {
+          "si_compra": "ADITIVOS EN GENERAL, AMBIENTADORES",
+          "tambien_pide": "SOLUCIONES PARA LIMPIAR AUTOMÓVILES",
+          "lift_2020_2022": 62.88,
+          "lift_2023": 208.0,
+          "soporte_2023": 0.0024,
+          "sobrevive": true
+        },
+        {
+          "si_compra": "FILTROS DE PETRÓLEO, SOLUCIONES PARA LIMPIAR VIDRIOS",
+          "tambien_pide": "SOLUCIONES PARA LIMPIAR AUTOMÓVILES",
+          "lift_2020_2022": 60.54,
+          "lift_2023": 208.0,
+          "soporte_2023": 0.0003,
+          "sobrevive": true
+        },
+        {
+          "si_compra": "ACEITES LUBRICANTES, SOLUCIONES PARA LIMPIAR VIDRIOS",
+          "tambien_pide": "SOLUCIONES PARA LIMPIAR AUTOMÓVILES",
+          "lift_2020_2022": 59.61,
+          "lift_2023": 208.0,
+          "soporte_2023": 0.0007,
+          "sobrevive": true
+        },
+        {
+          "si_compra": "ADITIVOS EN GENERAL, SOLUCIONES PARA LIMPIAR VIDRIOS",
+          "tambien_pide": "SOLUCIONES PARA LIMPIAR AUTOMÓVILES",
+          "lift_2020_2022": 64.17,
+          "lift_2023": 208.0,
+          "soporte_2023": 0.0003,
+          "sobrevive": true
+        }
+      ],
+      "caidas": [
+        {
+          "si_compra": "FILTROS DE PETRÓLEO, SOLUCIONES PARA LIMPIAR VIDRIOS",
+          "tambien_pide": "ADITIVOS EN GENERAL",
+          "lift_2020_2022": 52.23,
+          "lift_2023": 0.0,
+          "soporte_2023": 0.0,
+          "sobrevive": false
+        },
+        {
+          "si_compra": "FILTROS DE ACEITE, SOLUCIONES PARA LIMPIAR VIDRIOS",
+          "tambien_pide": "ADITIVOS EN GENERAL",
+          "lift_2020_2022": 51.22,
+          "lift_2023": 0.0,
+          "soporte_2023": 0.0,
+          "sobrevive": false
+        },
+        {
+          "si_compra": "ADITIVOS EN GENERAL, SOLUCIONES PARA LIMPIAR VIDRIOS",
+          "tambien_pide": "FILTROS DE PETRÓLEO",
+          "lift_2020_2022": 36.92,
+          "lift_2023": 0.0,
+          "soporte_2023": 0.0,
+          "sobrevive": false
+        },
+        {
+          "si_compra": "ADITIVOS EN GENERAL, FILTROS DE PETRÓLEO",
+          "tambien_pide": "SOLUCIONES PARA LIMPIAR VIDRIOS",
+          "lift_2020_2022": 35.8,
+          "lift_2023": 0.0,
+          "soporte_2023": 0.0,
+          "sobrevive": false
+        },
+        {
+          "si_compra": "ADITIVOS EN GENERAL, FILTROS DE ACEITE",
+          "tambien_pide": "SOLUCIONES PARA LIMPIAR VIDRIOS",
+          "lift_2020_2022": 34.37,
+          "lift_2023": 0.0,
+          "soporte_2023": 0.0,
+          "sobrevive": false
+        },
+        {
+          "si_compra": "ADITIVOS EN GENERAL, SOLUCIONES PARA LIMPIAR VIDRIOS",
+          "tambien_pide": "FILTROS DE ACEITE",
+          "lift_2020_2022": 32.99,
+          "lift_2023": 0.0,
+          "soporte_2023": 0.0,
+          "sobrevive": false
+        },
+        {
+          "si_compra": "GUANTES PARA EXAMEN DESCARTABLES (NO QUIRÚRGICOS), MASCARILLAS  DESCARTABLES",
+          "tambien_pide": "ROPA QUIRÚRGICA PARA PERSONAL MÉDICO Y PACIENTE",
+          "lift_2020_2022": 22.6,
+          "lift_2023": 0.0,
+          "soporte_2023": 0.0,
+          "sobrevive": false
+        },
+        {
+          "si_compra": "GUANTES PARA EXAMEN DESCARTABLES (NO QUIRÚRGICOS)",
+          "tambien_pide": "GUANTES QUIRÚRGICOS DESCARTABLES",
+          "lift_2020_2022": 20.71,
+          "lift_2023": 0.0,
+          "soporte_2023": 0.0,
+          "sobrevive": false
+        }
+      ]
+    },
+    "segmentacion": {
+      "centros": 285,
+      "grupos": 2,
+      "silueta": 0.4426,
+      "estabilidad": 0.7478,
+      "busqueda": [
+        {
+          "grupos": 2,
+          "silueta": 0.4426
+        },
+        {
+          "grupos": 3,
+          "silueta": 0.1993
+        },
+        {
+          "grupos": 4,
+          "silueta": 0.0228
+        },
+        {
+          "grupos": 5,
+          "silueta": 0.0934
+        },
+        {
+          "grupos": 6,
+          "silueta": 0.1604
+        },
+        {
+          "grupos": 7,
+          "silueta": 0.0346
+        },
+        {
+          "grupos": 8,
+          "silueta": 0.0499
+        }
+      ],
+      "perfil": [
+        {
+          "grupo": 0,
+          "centros": 258,
+          "gasta_mas_en": "Acces., Repuest. De Eq. Médicos Y Quirúrg. Y Suminist. Médic.(Inc. Mater. Med. Instr. Y Ropa Desc.), Hospitalización, Instrumento De Medición",
+          "gasta_menos_en": "Transporte Terrestre: Repuestos Y Accesorios, Construcciones  :   Materiales, Rptos Y Acc.  Incluye Sanitarios",
+          "ejemplo": "0761916 - E.B.E.  - 00003 - RIOJA"
+        },
+        {
+          "grupo": 1,
+          "centros": 27,
+          "gasta_mas_en": "Construcciones  :   Materiales, Rptos Y Acc.  Incluye Sanitarios, Transporte Terrestre: Repuestos Y Accesorios, Combustibles, Carburantes, Lubricantes Y Afines",
+          "gasta_menos_en": "Hospitalización, Acces., Repuest. De Eq. Médicos Y Quirúrg. Y Suminist. Médic.(Inc. Mater. Med. Instr. Y Ropa Desc.)",
+          "ejemplo": "ABASTECIMIENTO Y SERVICIOS AUXILIARES"
+        }
+      ]
+    },
+    "familias_frecuentes": [
+      {
+        "familia": "Bolígrafos O Lapiceros",
+        "canastas": 686
+      },
+      {
+        "familia": "Papeles Bond",
+        "canastas": 634
+      },
+      {
+        "familia": "Plumones",
+        "canastas": 630
+      },
+      {
+        "familia": "Lápices",
+        "canastas": 439
+      },
+      {
+        "familia": "Gasolinas",
+        "canastas": 436
+      },
+      {
+        "familia": "Petróleos",
+        "canastas": 428
+      },
+      {
+        "familia": "Papeles Toalla",
+        "canastas": 408
+      },
+      {
+        "familia": "Jabones Para Manos Y Cuerpo",
+        "canastas": 404
+      },
+      {
+        "familia": "Lejías",
+        "canastas": 402
+      },
+      {
+        "familia": "Ambientadores",
+        "canastas": 350
+      },
+      {
+        "familia": "Bolsas De Polietileno",
+        "canastas": 348
+      },
+      {
+        "familia": "Archivadores",
+        "canastas": 345
+      },
+      {
+        "familia": "Detergentes Granulados O En Polvo",
+        "canastas": 318
+      },
+      {
+        "familia": "Galletas",
+        "canastas": 302
+      },
+      {
+        "familia": "Engrapadores",
+        "canastas": 293
+      }
+    ]
+  },
+  "filas": [
+    {
+      "si_compra": "CARNES DE BOVINOS, EMBUTIDOS",
+      "tambien_pide": "CARNES DE PORCINOS",
+      "lift_2020_2022": 158.03,
+      "lift_2023": 224.0,
+      "soporte_2023": 0.0041,
+      "sobrevive": true
+    },
+    {
+      "si_compra": "CARNES DE BOVINOS, CARNES DE PORCINOS",
+      "tambien_pide": "EMBUTIDOS",
+      "lift_2020_2022": 158.03,
+      "lift_2023": 224.0,
+      "soporte_2023": 0.0041,
+      "sobrevive": true
+    },
+    {
+      "si_compra": "EMBUTIDOS",
+      "tambien_pide": "CARNES DE PORCINOS",
+      "lift_2020_2022": 158.03,
+      "lift_2023": 224.0,
+      "soporte_2023": 0.0041,
+      "sobrevive": true
+    },
+    {
+      "si_compra": "CARNES DE PORCINOS",
+      "tambien_pide": "EMBUTIDOS",
+      "lift_2020_2022": 158.03,
+      "lift_2023": 224.0,
+      "soporte_2023": 0.0041,
+      "sobrevive": true
+    },
+    {
+      "si_compra": "CARNES DE AVES, EMBUTIDOS",
+      "tambien_pide": "CARNES DE PORCINOS",
+      "lift_2020_2022": 158.03,
+      "lift_2023": 224.0,
+      "soporte_2023": 0.0038,
+      "sobrevive": true
+    },
+    {
+      "si_compra": "CARNES DE AVES, CARNES DE PORCINOS",
+      "tambien_pide": "EMBUTIDOS",
+      "lift_2020_2022": 158.03,
+      "lift_2023": 222.44,
+      "soporte_2023": 0.0038,
+      "sobrevive": true
+    },
+    {
+      "si_compra": "TUERCAS DE ACERO",
+      "tambien_pide": "PERNOS DE ACERO",
+      "lift_2020_2022": 105.92,
+      "lift_2023": 218.4,
+      "soporte_2023": 0.001,
+      "sobrevive": true
+    },
+    {
+      "si_compra": "PERNOS DE ACERO",
+      "tambien_pide": "TUERCAS DE ACERO",
+      "lift_2020_2022": 105.92,
+      "lift_2023": 218.4,
+      "soporte_2023": 0.001,
+      "sobrevive": true
+    },
+    {
+      "si_compra": "ACEITES LUBRICANTES, SOLUCIONES PARA LIMPIAR AUTOMÓVILES",
+      "tambien_pide": "ADITIVOS EN GENERAL",
+      "lift_2020_2022": 52.44,
+      "lift_2023": 212.33,
+      "soporte_2023": 0.0024,
+      "sobrevive": true
+    },
+    {
+      "si_compra": "ACEITES LUBRICANTES, AMBIENTADORES",
+      "tambien_pide": "ADITIVOS EN GENERAL",
+      "lift_2020_2022": 51.97,
+      "lift_2023": 212.33,
+      "soporte_2023": 0.0024,
+      "sobrevive": true
+    },
+    {
+      "si_compra": "AMBIENTADORES, FILTROS DE AIRE",
+      "tambien_pide": "ADITIVOS EN GENERAL",
+      "lift_2020_2022": 48.41,
+      "lift_2023": 208.0,
+      "soporte_2023": 0.0021,
+      "sobrevive": true
+    },
+    {
+      "si_compra": "ADITIVOS EN GENERAL, AMBIENTADORES",
+      "tambien_pide": "SOLUCIONES PARA LIMPIAR AUTOMÓVILES",
+      "lift_2020_2022": 62.88,
+      "lift_2023": 208.0,
+      "soporte_2023": 0.0024,
+      "sobrevive": true
+    },
+    {
+      "si_compra": "FILTROS DE PETRÓLEO, SOLUCIONES PARA LIMPIAR VIDRIOS",
+      "tambien_pide": "SOLUCIONES PARA LIMPIAR AUTOMÓVILES",
+      "lift_2020_2022": 60.54,
+      "lift_2023": 208.0,
+      "soporte_2023": 0.0003,
+      "sobrevive": true
+    },
+    {
+      "si_compra": "ACEITES LUBRICANTES, SOLUCIONES PARA LIMPIAR VIDRIOS",
+      "tambien_pide": "SOLUCIONES PARA LIMPIAR AUTOMÓVILES",
+      "lift_2020_2022": 59.61,
+      "lift_2023": 208.0,
+      "soporte_2023": 0.0007,
+      "sobrevive": true
+    },
+    {
+      "si_compra": "ADITIVOS EN GENERAL, SOLUCIONES PARA LIMPIAR VIDRIOS",
+      "tambien_pide": "SOLUCIONES PARA LIMPIAR AUTOMÓVILES",
+      "lift_2020_2022": 64.17,
+      "lift_2023": 208.0,
+      "soporte_2023": 0.0003,
+      "sobrevive": true
+    }
+  ],
+  "generado": "2026-08-08"
+}
