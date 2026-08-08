@@ -1,10 +1,10 @@
-"""Descarga los datos de CanastaOculta.
+"""Descarga los datos de PublicBasket.
 
-Fuente: Microdatos de la ENAHO del INEI
+Fuente: ordenes de compra de bienes del Gobierno Regional de San Martin,
+publicadas en el Portal de Datos Abiertos del Estado.
 
-Completar FUENTES con las URL definitivas antes de ejecutar. El portal de datos
-abiertos responde 418 a clientes que no se identifican como navegador, por eso
-la cabecera.
+El portal responde 418 a los clientes que no se identifican como navegador,
+de ahi la cabecera User-Agent.
 """
 
 from pathlib import Path
@@ -15,31 +15,32 @@ DESTINO = RAIZ / "datos" / "crudo"
 CABECERAS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
 
 FUENTES: dict[str, str] = {
-    # "nombre_archivo.csv": "https://...",
+    "ordenes_compra.csv":
+        "https://www.datosabiertos.gob.pe/sites/default/files/ORDEN_COMPRA.csv",
 }
 
 
 def descargar(nombre: str, url: str) -> None:
     destino = DESTINO / nombre
-    if destino.exists():
-        print(f"  {nombre:38} ya estaba")
+    if destino.exists() and destino.stat().st_size > 0:
+        print(f"  {nombre:22} ya estaba ({destino.stat().st_size / 1024:.0f} KB)")
         return
     peticion = urllib.request.Request(url, headers=CABECERAS)
-    with urllib.request.urlopen(peticion, timeout=300) as respuesta:
-        destino.write_bytes(respuesta.read())
-    print(f"  {nombre:38} descargado ({destino.stat().st_size / 1024:.0f} KB)")
+    # Se escribe por bloques: el archivo pasa de 130 MB.
+    with urllib.request.urlopen(peticion, timeout=1800) as respuesta, \
+            open(destino, "wb") as archivo:
+        while bloque := respuesta.read(1 << 20):
+            archivo.write(bloque)
+    print(f"  {nombre:22} descargado ({destino.stat().st_size / 1024:.0f} KB)")
 
 
 def main() -> None:
     DESTINO.mkdir(parents=True, exist_ok=True)
-    if not FUENTES:
-        print("Completar FUENTES en este script antes de ejecutarlo.")
-        return
     for nombre, url in FUENTES.items():
         try:
             descargar(nombre, url)
         except Exception as error:
-            print(f"  {nombre:38} FALLO: {error}")
+            print(f"  {nombre:22} FALLO: {error}")
 
 
 if __name__ == "__main__":
