@@ -200,7 +200,24 @@ Detalle del contrato entre ambos en [docs/CONEXION.md](docs/CONEXION.md).
 
 El repositorio sigue Git Flow: `main` siempre desplegable, `develop` como
 integracion, y una rama por cambio. Los merges son `--no-ff` para que cada
-cambio quede como un bloque legible en el historial.
+cambio quede como un bloque legible en el historial, y cada version llega a
+`main` etiquetada.
+
+Este es el historial real del repositorio, no un ejemplo:
+
+```mermaid
+gitGraph
+   commit id: "chore: scaffold CanastaOculta with str..."
+   commit id: "+2 commits mas"
+   commit id: "chore: remove the framework default re..."
+   branch develop
+   branch feature/pivot-association-rules
+   commit id: "feat: pivot to association rules over ..."
+   checkout develop
+   merge feature/pivot-association-rules
+   checkout main
+   merge develop tag: "PublicBasket with 1305 rul..."
+```
 
 ## Autor
 
