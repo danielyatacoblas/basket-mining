@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BasketInsights — Perfiles de consumo de los hogares peruanos</title>
+<link rel="stylesheet" href="src/diseno.css">
+<style>
+  .marco { max-width: var(--content-max); margin: 0 auto; padding: 24px; }
+  .cabecera { display: flex; align-items: baseline; justify-content: space-between;
+               gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+  .aviso { border-left: 3px solid rgb(var(--brand)); padding: 12px 16px;
+            background: rgb(var(--brand-tint)); border-radius: var(--radius);
+            font-size: 12px; margin-bottom: 20px; }
+</style>
+</head>
+<body>
+<div class="marco">
+  <div class="cabecera">
+    <div>
+      <h1 class="titulo">BasketInsights</h1>
+      <p class="subtitulo">Perfiles de consumo de los hogares peruanos</p>
+    </div>
+    <span class="insignia insignia-aviso">Pendiente de entrenar el modelo</span>
+  </div>
+
+  <div class="aviso">
+    Vista previa del sistema de diseno. El panel definitivo se construye con
+    <strong>Laravel</strong> y consume los archivos que genera el cuaderno,
+    en <code>panel/datos/</code>. Esta pagina no requiere instalar nada.
+  </div>
+
+  <div class="rejilla rejilla-4" style="margin-bottom:16px">
+    <div class="panel"><div class="etiqueta">Registros</div><div class="metrica" data-k="registros">—</div></div>
+    <div class="panel"><div class="etiqueta">Periodo</div><div class="metrica" data-k="periodo">—</div></div>
+    <div class="panel"><div class="etiqueta">Cobertura</div><div class="metrica" data-k="cobertura">—</div></div>
+    <div class="panel"><div class="etiqueta">Metrica clave</div><div class="metrica" data-k="metrica">—</div></div>
+  </div>
+
+  <div class="panel">
+    <h2 style="font-size:14px;margin:0 0 12px">Resultados</h2>
+    <table>
+      <thead><tr id="cabecera-tabla"><th>Sin datos todavia</th></tr></thead>
+      <tbody id="cuerpo-tabla">
+        <tr><td style="color:rgb(var(--text-muted))">
+          Ejecuta el cuaderno para generar <code>panel/datos/resumen.json</code>.
+        </td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+// Carga los datos si el cuaderno ya se ejecuto; si no, deja los guiones.
+fetch('datos/resumen.json')
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(d => {
+    for (const [k, v] of Object.entries(d.metricas || {})) {
+      const el = document.querySelector(`[data-k="${k}"]`);
+      if (el) el.textContent = v;
+    }
+    const filas = d.filas || [];
+    if (!filas.length) return;
+    const cols = Object.keys(filas[0]);
+    document.getElementById('cabecera-tabla').innerHTML =
+      cols.map(c => `<th>${c}</th>`).join('');
+    document.getElementById('cuerpo-tabla').innerHTML = filas.slice(0, 25)
+      .map(f => `<tr>${cols.map(c => `<td>${f[c] ?? ''}</td>`).join('')}</tr>`).join('');
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>

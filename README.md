@@ -1,4 +1,4 @@
-# CanastaOculta — Perfiles de consumo de los hogares peruanos
+# BasketInsights — Perfiles de consumo de los hogares peruanos
 
 Que perfiles de consumo existen y que productos se compran juntos.
 
@@ -30,7 +30,7 @@ documenta el resultado negativo y no se publica como si funcionara.
 ## Estructura
 
 ```
-canasta-oculta/
+household-basket-mining/
 ├── datos/crudo/            descargado por script, no versionado
 ├── scripts/
 │   ├── descargar_datos.py  descarga reproducible
@@ -51,6 +51,18 @@ jupyter notebook notebooks/
 
 El panel **no entrena nada**: consume los archivos que produce el cuaderno, por
 lo que abre al instante y se despliega como sitio estatico.
+
+## Como se conecta el analisis con el panel
+
+El cuaderno entrena y escribe `panel/datos/*.json`; el panel solo los lee y dibuja. Detalle en [docs/CONEXION.md](docs/CONEXION.md).
+
+Para ver el diseno sin instalar nada:
+
+```bash
+python -m http.server 8000 --directory panel
+```
+
+y abrir `http://localhost:8000/preview.html`.
 
 ## Autor
 
