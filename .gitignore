@@ -35,3 +35,10 @@ secrets.json
 *.iml
 .DS_Store
 Thumbs.db
+
+# Artefactos de las pruebas de extremo a extremo
+panel/test-results/
+panel/playwright-report/
+panel/blob-report/
+panel/.playwright/
+.pytest_cache/

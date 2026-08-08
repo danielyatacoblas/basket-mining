@@ -196,6 +196,22 @@ php artisan serve      # http://localhost:8000
 
 Detalle del contrato entre ambos en [docs/CONEXION.md](docs/CONEXION.md).
 
+## Pruebas
+
+```bash
+pytest tests                 # logica de preparacion y contrato del panel
+cd panel && npm run e2e      # interfaz, en el Chrome ya instalado
+```
+
+Las de Python cubren las decisiones que romperian en silencio: las reglas de
+limpieza, las variables construidas y el contrato del JSON que consume el
+panel. Las de extremo a extremo comprueban que la interfaz muestre lo que el
+cuaderno produjo, que no falle en consola, que no se desplace en horizontal en
+movil y que degrade a su estado vacio cuando los datos no estan.
+
+Playwright usa `channel: 'chrome'` contra el navegador ya instalado, asi que no
+descarga nada.
+
 ## Flujo de trabajo con Git
 
 El repositorio sigue Git Flow: `main` siempre desplegable, `develop` como
