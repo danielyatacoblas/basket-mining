@@ -27,17 +27,23 @@
     .nota { font-size: 11px; color: rgb(var(--text-muted)); margin: 0 0 16px; max-width: 80ch; }
 
     .criterios { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-    .criterios li { display: grid; grid-template-columns: 96px 1fr auto;
+    .criterios li { display: grid;
+                    grid-template-columns: 96px minmax(0, 1fr) auto;
                     align-items: center; gap: 14px; padding: 11px 13px;
                     border-radius: var(--radius); background: rgb(var(--canvas)); }
-    .criterioTexto { display: flex; flex-direction: column; gap: 2px; font-size: 12px; }
+    /* Sin min-width: 0 el detalle largo del criterio empuja la fila entera. */
+    .criterios li > * { min-width: 0; }
+    .criterioTexto { display: flex; flex-direction: column; gap: 2px;
+                     font-size: 12px; min-width: 0; }
+    .criterioTexto > * { overflow-wrap: anywhere; }
     .criterioDetalle { font-size: 11px; color: rgb(var(--text-muted)); }
     .criterioLogrado { font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; }
 
     .reglas { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
-    .regla { display: grid; grid-template-columns: 1fr auto; gap: 14px;
+    .regla { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px;
              align-items: center; padding: 12px 14px; border-radius: var(--radius);
              background: rgb(var(--canvas)); border-left: 3px solid rgb(var(--success)); }
+    .regla > * { min-width: 0; }
     .regla.caida { border-left-color: rgb(var(--danger)); }
     .flujo { font-size: 12px; display: flex; align-items: center;
              gap: 10px; flex-wrap: wrap; }
@@ -50,8 +56,14 @@
     .lifts .aguanta { color: rgb(var(--success)); }
 
     .barras { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
-    .barras li { display: grid; grid-template-columns: 230px 1fr 60px;
+    /* minmax(0, ...) y min-width: 0 porque una columna de rejilla no baja de su
+       contenido por defecto: un nombre de familia largo empuja la fila y saca
+       la pagina entera de la pantalla en movil. */
+    .barras li { display: grid;
+                 grid-template-columns: minmax(0, 230px) minmax(0, 1fr) 60px;
                  align-items: center; gap: 12px; }
+    .barras li, .barras li > * { min-width: 0; }
+    .barras li > span:first-child { overflow-wrap: anywhere; }
     .carril { position: relative; height: 15px; background: rgb(var(--canvas));
               border-radius: var(--radius-sm); }
     .barra { position: absolute; left: 0; top: 0; height: 15px;
@@ -67,10 +79,10 @@
            max-width: 78ch; }
 
     @media (max-width: 680px) {
-      .criterios li { grid-template-columns: 1fr auto; }
-      .regla { grid-template-columns: 1fr; }
-      .barras li { grid-template-columns: 1fr 60px; }
-      .carril { grid-column: 1 / -1; }
+      .criterios li { grid-template-columns: minmax(0, 1fr) auto; }
+      .regla { grid-template-columns: minmax(0, 1fr); }
+      .barras li { grid-template-columns: minmax(0, 1fr) 60px; }
+      .carril { grid-column: 1 / -1; grid-row: 2; }
     }
   </style>
 </head>
