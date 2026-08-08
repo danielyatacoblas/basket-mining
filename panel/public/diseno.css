@@ -97,3 +97,8 @@ tbody tr:hover { background: rgb(var(--brand-tint)); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Un item de rejilla no baja de su contenido a menos que se le diga: sin esto,
+   una tabla ancha o una etiqueta larga empujan la columna y sacan la pagina
+   entera de la pantalla en movil. */
+.rejilla > *, .apilado > * { min-width: 0; }
